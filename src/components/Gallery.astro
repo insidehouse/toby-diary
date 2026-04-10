@@ -1,0 +1,42 @@
+---
+interface GalleryPhoto {
+  src: string
+  caption: string
+  alt?: string
+}
+
+interface Props {
+  diaryPhotos?: GalleryPhoto[]
+}
+
+const { diaryPhotos = [] } = Astro.props
+
+const fixedPhotos: GalleryPhoto[] = [
+  { src: '/images/toby-1.jpg', caption: '慵懶的午後', alt: 'Toby 躺在枕頭上慵懶看鏡頭' },
+  { src: '/images/toby-2.jpg', caption: '睡到不省人事', alt: 'Toby 睡到不省人事特寫' },
+  { src: '/images/toby-3.jpg', caption: '制高點巡邏中', alt: 'Toby 趴在門框上方巡視領地' },
+  { src: '/images/toby-4.jpg', caption: '招牌海參睡姿', alt: 'Toby 仰躺地板直挺挺像海參' },
+  { src: '/images/toby-5.jpg', caption: '路障模式啟動', alt: 'Toby 側躺地板瞇眼當路障' },
+  { src: '/images/toby-6.jpg', caption: '伸長長佔領走廊', alt: 'Toby 靠著門邊伸長身體' },
+]
+
+const allPhotos = [...fixedPhotos, ...diaryPhotos]
+---
+
+<section id="gallery">
+  <div class="container">
+    <h2 class="fade-up">照片牆</h2>
+    <div class="gallery-grid" id="gallery-grid">
+      {
+        allPhotos.map((photo) => (
+          <div class="gallery-item fade-up">
+            <img src={photo.src} alt={photo.alt ?? photo.caption} loading="lazy" />
+            <div class="gallery-overlay">
+              <p>{photo.caption}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/Header.astro'
+import Hero from '../components/Hero.astro'
+import About from '../components/About.astro'
+import Gallery from '../components/Gallery.astro'
+import Diary from '../components/Diary.astro'
+import Footer from '../components/Footer.astro'
+import Lightbox from '../components/Lightbox.astro'
+import { getDiaryEntries } from '../lib/notion'
+import type { DiaryPhoto } from '../lib/notion'
+
+const entries = await getDiaryEntries()
+
+const diaryPhotos: DiaryPhoto[] = entries
+  .filter((entry): entry is typeof entry & { photo: string } => Boolean(entry.photo))
+  .map((entry) => ({
+    src: entry.photo as string,
+    caption: entry.title,
+  }))
+---
+
+<Layout title="Toby 的日記 — 一隻帥氣美短的生活紀錄">
+  <Header />
+  <main>
+    <Hero />
+    <About />
+    <Gallery diaryPhotos={diaryPhotos} />
+    <Diary entries={entries} />
+  </main>
+  <Footer />
+  <Lightbox />
+</Layout>

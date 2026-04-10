@@ -1,0 +1,99 @@
+---
+interface Props {
+  title: string
+  description?: string
+}
+
+const {
+  title,
+  description = 'Toby (@toby250215) 的個人日記網站，記錄一隻帥氣美短公貓的日常趣事與成長故事。',
+} = Astro.props
+---
+
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Nunito+Sans:wght@300;400;500;600;700&family=Varela+Round&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // Fade Up on Scroll (IntersectionObserver)
+      const fadeUpObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible')
+              fadeUpObserver.unobserve(entry.target)
+            }
+          })
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+      )
+
+      document.querySelectorAll('.fade-up').forEach((el) => {
+        fadeUpObserver.observe(el)
+      })
+
+      // Smooth Scroll for Nav Links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          e.preventDefault()
+          const href = (anchor as HTMLAnchorElement).getAttribute('href')
+          if (!href) return
+          const target = document.querySelector(href)
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }
+        })
+      })
+
+      // Header shadow on scroll
+      const header = document.querySelector('header')
+      if (header) {
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (window.scrollY > 60) {
+              header.style.boxShadow = '0 2px 16px rgba(146, 64, 14, 0.08)'
+            } else {
+              header.style.boxShadow = '0 2px 8px rgba(146, 64, 14, 0.04)'
+            }
+          },
+          { passive: true }
+        )
+      }
+
+      // Image fallback
+      document.querySelectorAll('img').forEach((img) => {
+        img.addEventListener('error', function () {
+          this.src =
+            'data:image/svg+xml,' +
+            encodeURIComponent(
+              '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">' +
+                '<rect width="400" height="400" fill="#F8F3F0"/>' +
+                '<text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" ' +
+                'font-family="sans-serif" font-size="20" fill="#A8A29E">照片準備中</text>' +
+                '<text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" ' +
+                'font-family="sans-serif" font-size="14" fill="#D6D3D1">請將照片放入 images/ 資料夾</text>' +
+                '</svg>'
+            )
+        })
+      })
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>

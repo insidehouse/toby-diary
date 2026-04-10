@@ -1,0 +1,19 @@
+{
+  "name": "toby-website",
+  "version": "1.0.0",
+  "description": "一个为美短猫 Toby 制作的简约现代风格个人网站。",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/vercel": "^10.0.4",
+    "@notionhq/client": "^5.17.0",
+    "astro": "^6.1.5"
+  }
+}

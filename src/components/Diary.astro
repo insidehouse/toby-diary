@@ -1,0 +1,59 @@
+---
+interface DiaryEntry {
+  title: string
+  content: string
+  date: string
+  photo?: string
+  tags?: string[]
+  mood?: string
+  threadsUrl?: string
+}
+
+interface Props {
+  entries: DiaryEntry[]
+}
+
+const { entries } = Astro.props
+---
+
+<section id="diary">
+  <div class="container">
+    <h2 class="fade-up">日常紀錄</h2>
+    <div class="diary-timeline" id="diary-timeline">
+      {
+        entries.map((entry) => (
+          <article class="diary-entry fade-up">
+            <div class="diary-date">{entry.date}</div>
+            <div class="diary-content">
+              <h3>{entry.title}</h3>
+              <p>{entry.content}</p>
+              {entry.photo && (
+                <div class="diary-entry-photo">
+                  <img src={entry.photo} alt={entry.title} loading="lazy" />
+                </div>
+              )}
+              {entry.tags && entry.tags.length > 0 && (
+                <div class="diary-tags">
+                  {entry.tags.map((tag) => (
+                    <span class="diary-tag">#{tag}</span>
+                  ))}
+                </div>
+              )}
+              {entry.mood && <div class="diary-mood">心情：{entry.mood}</div>}
+              {entry.threadsUrl && (
+                <a
+                  href={entry.threadsUrl}
+                  class="diary-threads-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  在 Threads 上查看 →
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

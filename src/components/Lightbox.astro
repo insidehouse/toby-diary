@@ -1,0 +1,58 @@
+---
+---
+
+<!-- Lightbox overlay -->
+<div id="lightbox" class="lightbox" role="dialog" aria-label="照片檢視" aria-modal="true">
+  <button class="lightbox-close" aria-label="關閉">&times;</button>
+  <img class="lightbox-content" id="lightbox-img" alt="" />
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<script>
+  const lightbox = document.getElementById('lightbox') as HTMLElement
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement
+  const lightboxCaption = document.getElementById('lightbox-caption') as HTMLElement
+  const lightboxClose = lightbox?.querySelector('.lightbox-close') as HTMLButtonElement
+
+  function openLightbox(src: string, alt: string, caption: string) {
+    lightboxImg.src = src
+    lightboxImg.alt = alt
+    lightboxCaption.textContent = caption
+    lightbox.style.display = 'block'
+    document.body.style.overflow = 'hidden'
+    lightboxClose?.focus()
+  }
+
+  function closeLightbox() {
+    lightbox.style.display = 'none'
+    document.body.style.overflow = ''
+  }
+
+  // Attach click handlers to all gallery items
+  function attachGalleryHandlers() {
+    document.querySelectorAll('.gallery-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img') as HTMLImageElement | null
+        const captionEl = item.querySelector('.gallery-overlay p')
+        if (!img) return
+        openLightbox(img.src, img.alt, captionEl?.textContent ?? '')
+      })
+    })
+  }
+
+  attachGalleryHandlers()
+
+  lightboxClose?.addEventListener('click', closeLightbox)
+
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      closeLightbox()
+    }
+  })
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.style.display === 'block') {
+      closeLightbox()
+    }
+  })
+</script>
